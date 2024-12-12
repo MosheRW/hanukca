@@ -1,0 +1,38 @@
+import styled from "styled-components";
+import { PRIMARY_COLOR, SUBTLE_ELEMENTS_COLOR, TEXT_COLOR, TEXT_HIGHLIGHTS_COLOR } from "../App.style";
+
+export const sidesWidth = () => {
+    if (window.innerWidth < 500) {
+        return "50"
+    } else {
+        return "100"
+    }
+}
+
+
+export const TopBarContainer = styled.div`
+display: flex;
+direction: ltr;
+flex-direction: row;
+max-height: 10vh;
+width: 100%;
+justify-content: space-between;
+overflow: hidden;
+background: radial-gradient(circle,${PRIMARY_COLOR}, ${SUBTLE_ELEMENTS_COLOR});
+border-radius: 3vw;
+`;
+
+export const MenoraContainer = styled.img`
+`;
+
+export const MenuButtonStyled = styled.button`
+width: ${sidesWidth()}px;
+`;
+
+export const HeadlineContainer = styled.div`
+text-align: center;
+`;
+
+export const Headline = styled.p`
+font-size: 1.2em;
+`;
