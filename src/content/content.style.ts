@@ -14,7 +14,7 @@ padding-right: 4vw ;
 
 overflow-y: scroll;
 
-height: 90vh;
+height: 84vh;
 
 background-color: ${styles.BACKROUND_COLOR};
 

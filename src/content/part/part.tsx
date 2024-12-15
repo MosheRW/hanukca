@@ -1,5 +1,6 @@
 import React from 'react';
 import Chapter from './chapter/chapter';
+import { Container } from './part.style';
 
 interface Chapter {
     children: React.ReactElement<typeof Chapter[] | typeof Chapter>;
@@ -7,8 +8,8 @@ interface Chapter {
 
 export default function Part({ children }: Chapter) {
     return (
-        <div>
+        <Container>
             {children}
-        </div>
+        </Container>
     );
 }

@@ -25,8 +25,6 @@ for version in versions:
 text = first["text"];
 print(text);
 
-
-
 def parseIntoHebrew(number) -> str:  
   hebrewCharacters = [
   'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט', 'י',
@@ -37,18 +35,18 @@ def parseIntoHebrew(number) -> str:
     if number < 0:
        return '';
     
-    if number <= 10:
+    if number < 10:
       return hebrewCharacters[number];
     elif number < 100:
-      return hebrewCharacters[((number // 10) % 10) + 10] + insideLoop(number - ((number // 10) * 10));
+      return hebrewCharacters[((number // 10) % 10) + 8] + insideLoop(number - ((number // 10) * 10));
     elif number >= 400:
-      return hebrewCharacters[(number // 400) + 19] + insideLoop(number - ((number // 400) * 400));
+      return hebrewCharacters[-1] + insideLoop(number - 400);
     elif number >= 300:
-       return hebrewCharacters[(number // 300) + 19] + insideLoop(number - ((number // 300) * 300));
+       return hebrewCharacters[-2] + insideLoop(number - 300);
     elif number >= 200:
-       return hebrewCharacters[(number // 200) + 19] + insideLoop(number - ((number // 200) * 200));
+       return hebrewCharacters[-3] + insideLoop(number - 200);
     elif number >= 100:
-       return hebrewCharacters[(number // 100) + 19] + insideLoop(number - ((number // 100) * 100));
+       return hebrewCharacters[-4] + insideLoop(number - 100);
     else:
        '';
 
@@ -83,10 +81,7 @@ js = json.dumps(out, indent=4);
 # print to user
 
 # save the json
-open(book + ' ' + chapter + '.json', 'w').write(js);
+open((__file__.split('.')[0]).replace('downloader', '\\src\\assets\\' +  ' ' + book + ' ' + chapter + '.json'), 'w').write(js);
 
 
-
-# with open("sample.json", "w") as outfile:
-#     json.dump(out, outfile);
 

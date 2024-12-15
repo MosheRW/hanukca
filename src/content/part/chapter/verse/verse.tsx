@@ -18,7 +18,7 @@ export default function Verse({ text, decoration = true, ...props }: Verse) {
     }
 
     return (
-        <Container>
+        <Container biPartition={props.biPartition}>
             {props.pointer && <Pointer>{props.pointer}</Pointer>}
             <SubContainer>
 
