@@ -44,219 +44,142 @@ function parseIntoArrary(obj: { [key: string]: any }) {
     return out;
 
 }
-export default function Content() {
-
-    function MizmorShir() {
-        const out = parseIntoArrary(parseIntoObject(mizmorShir));
-        return (<>
-            <Part>
-                <Chapter>
-                    <>
-                        {out.map((verse, index) =>
-                            <Verse
-                                pointer={verse.key}
-                                text={verse.text}
-                                key={'mizmirShir1' + index} />)}
-                    </>
-                </Chapter>
-            </Part>
-        </>)
-    }
-
-    function VayehiNoaamYoshevBester() {
-        const out = parseIntoArrary(parseIntoObject(yoshevBester));
-
-        return (<>
-            <Part><>
-                <Chapter maxTimes={7}>
-                    <Verse text={vayehiNoaam.verses} key={'vayehiNoaam1'} />
-                </Chapter>
-
-                <Chapter maxTimes={7}>
-                    <>
-                        {out.map((verse, index) =>
-                            <Verse
-                                pointer={verse.key}
-                                text={verse.text}
-                                key={'vayehiNoaam' + index} />)}
-                    </>
-                </Chapter>
-            </>
-            </Part>
-        </>)
-    }
-
-    function HallelGadol() {
-        const out = hallelGadol.verses.map((verse: string) => [verse.substring(0, getTheNithSpaceFromEnd(verse, 3)), verse.substring(getTheNithSpaceFromEnd(verse, 3))]);
-
-        return (<>
-            <Part>
-                <Chapter >
-                    <>
-                        {out.map((verse, index) =>
-                            <Verse
-                                biPartition
-                                text={verse}
-                                key={'vayehiNoaam' + index} />)}
-                    </>
-
-                </Chapter>
-            </Part>
-        </>)
-    }
-
-    function Ishtabach() {
-        const out = ishtabach.verses.split(":");
-        return (<>
-            <Part>
-                <Chapter>
-                    <>
-                        {out.map((verse, index, arr) =>
-                            <Verse
-                                firstWordPointer
-                                decoration={false}
-                                text={(verse + (arr.length - 1 == index ? "" : ":")).trim()}
-                                key={'Ishtabach' + index} />)}
-                    </>
-                </Chapter>
-            </Part>
-        </>)
-    }
-
-    function AnnaBeCoach() {
-        const out = annaBeCoach.verses.split(":");
-        return (<>
-            <Part>
-                <Chapter>
-                    <>
-                        {out.map((verse, index, arr) =>
-                            <Verse
-                                firstWordPointer
-                                decoration={false}
-                                text={(verse + (arr.length - 1 == index ? "" : ":")).trim()}
-                                key={'AnnaBeCoach' + index} />)}
-                    </>
-                </Chapter>
-            </Part>
-        </>)
-    }
-
-    function ElMistater() {
-        return (
-            <Part>
-                <>
-                    {elMistater.verses.map((verse: string, index: number) => {
-                        return < Chapter key={'ElMistater ' + index}>
-                            <Verse
-                                text={verse}
-                                firstWordPointer />
-                        </Chapter>
-                    })}
-
-                </>
-            </Part >
-        )
-    }
-
-    function MaaozZtur() {
-        return (
-            <Part>
-                <>
-                    {maaozZtur.verses.map((verse: string, index: number) => {
-                        return < Chapter key={'MaaozZtur ' + index}>
-                            <Verse
-                                text={verse}
-                                firstWordPointer />
-                        </Chapter>
-                    })}
-
-                </>
-            </Part >
-        )
-    }
-
-    function LeshemIchud() {
-        const out = leshemIchud.verses.split(":");
-        return (<>
-            <Part>
-                <Chapter>
-                    <>
-                        {out.map((verse, index, arr) =>
-                            <Verse
-                                firstWordPointer
-                                decoration={false}
-                                text={(verse + (arr.length - 1 == index ? "" : ":")).trim()}
-                                key={'LeshemIchud' + index} />
-                        )
-                        }
-                    </>
-                </Chapter>
-            </Part>
-        </>)
-    }
-
-    function Brachot1() {
-        const out = brachot1.verses;
-        return (<>
-            <Part>
-                <>
-                    {out.map((verse, index) =>
-                        <Chapter>
-
-                            <Verse
-
-                                firstWordPointer={index !== 0}
-                                decoration={false}
-                                text={(verse + "").trim()}
-                                key={'LeshemIchud' + index} />
-
-                        </Chapter>
-                    )
-                    }
-                </>
-            </Part>
-        </>)
-    }
 
 
-    function Brachot2() {
-        const out = brachot2.verses;
-        return (<>
-            <Part>
-                <>
-                    {out.map((verse, index) =>
-                        <Chapter>
+function spleater(text: string) {
+    return text.split(":").map(
+        (verse: string, index: number, arr: string[]) =>
+            (verse + (arr.length - 1 == index ? "" : ":"))
+                .trim());
+}
 
-                            <Verse
 
-                                firstWordPointer={index !== 0}
-                                decoration={false}
-                                text={(verse + "").trim()}
-                                key={'LeshemIchud' + index} />
 
-                        </Chapter>
-                    )
-                    }
-                </>
-            </Part>
-        </>)
+enum Monitor {
+    CHAPTERS_WITH_NUMBERING = "CHAPTERS_WITH_NUMBERING",
+    CHAPTERS_WITHOUT_NUMBERING = "CHAPTERS_WITHOUT_NUMBERING",
+    VERSES_WITH_NUMBERING = "VERSES_WITH_NUMBERING",
+    VERSES_WITHOUT_NUMBERING = "VERSES_WITHOUT_NUMBERING"
+}
+
+
+interface Print<T extends Monitor> {
+    type: T;
+    verses: T extends (Monitor.CHAPTERS_WITH_NUMBERING | Monitor.VERSES_WITH_NUMBERING) ? { text: string | string[], key: string }[] : string[] | string[][];
+    firstIsDescription?: boolean;
+    maxTimes?: number;
+    biPartition?: boolean;
+    decoration?: boolean;
+    firstWordPointer?: boolean;
+
+}
+function Print({ type, verses, firstIsDescription, maxTimes, biPartition = false, decoration = false, firstWordPointer = true }: Print<Monitor>) {
+    function subPrint(verse: { text: string | string[], key: string } | string | string[], index: number, arr: { text: string | string[], key: string }[] | string[] | string[][]) {
+        return <Verse
+            firstWordPointer={firstWordPointer && !(type == Monitor.VERSES_WITH_NUMBERING) && !(firstIsDescription && index == 0)}
+            pointer={((type == Monitor.VERSES_WITH_NUMBERING) && (typeof verse !== 'string') && !Array.isArray(verse)) ? verse.key : null}
+            text={(typeof verse === 'string' || Array.isArray(verse) && typeof verse[0] === 'string') ? verse : !Array.isArray(verse) ? verse.text : verse}
+            biPartition={biPartition}
+            decoration={decoration}
+            key={'SUBPrint' + index}
+        />
     }
     return (
+        <>
+            <Part>
+                <>
+                    {(type == Monitor.CHAPTERS_WITH_NUMBERING || type == Monitor.CHAPTERS_WITHOUT_NUMBERING) ?
+                        <>
+                            {
+                                verses.map((verse, index, arr) => {
+                                    return <>
+                                        <Chapter maxTimes={maxTimes && maxTimes || null}>
+                                            <> {subPrint(verse, index, arr)} </>
+                                        </Chapter>
+                                    </>
+                                })
+                            }
+                        </>
+                        :
+
+                        < Chapter maxTimes={maxTimes && maxTimes || null}>
+                            <>
+                                {(type == Monitor.VERSES_WITH_NUMBERING || type == Monitor.VERSES_WITHOUT_NUMBERING) &&
+                                    verses.map(subPrint)
+                                }
+                            </>
+                        </Chapter>
+                    }
+                </>
+            </Part >
+
+        </>
+    )
+
+
+}
+
+
+export default function Content() {
+
+    return (
         <Container>
-            <Brachot1 />
-            <Brachot2 />
 
-            <LeshemIchud />
-            <VayehiNoaamYoshevBester />
+            <Print
+                type={Monitor.VERSES_WITHOUT_NUMBERING}
+                verses={spleater(leshemIchud.verses)} />
 
-            <MizmorShir />
-            <HallelGadol />
+            <Print
+                type={Monitor.CHAPTERS_WITHOUT_NUMBERING}
+                verses={brachot1.verses}
+                firstIsDescription />
 
-            <Ishtabach />
-            <AnnaBeCoach />
+            <Print
+                type={Monitor.CHAPTERS_WITHOUT_NUMBERING}
+                verses={brachot2.verses}
+                firstIsDescription />
 
-            <ElMistater />
-            <MaaozZtur />
+            <Print
+                type={Monitor.CHAPTERS_WITH_NUMBERING}
+                verses={[vayehiNoaam.verses]}
+                maxTimes={7}
+            />
+
+            <Print
+                type={Monitor.VERSES_WITH_NUMBERING}
+                verses={parseIntoArrary(parseIntoObject(yoshevBester))}
+                maxTimes={7}
+            />
+
+            <Print
+                type={Monitor.VERSES_WITH_NUMBERING}
+                verses={parseIntoArrary(parseIntoObject(mizmorShir))} />
+
+
+            <Print
+                firstWordPointer={false}
+                type={Monitor.VERSES_WITHOUT_NUMBERING}
+                biPartition
+                verses={hallelGadol.verses.map((verse: string) => [verse.substring(0, getTheNithSpaceFromEnd(verse, 3)), verse.substring(getTheNithSpaceFromEnd(verse, 3))])}
+            />
+
+            <Print
+                type={Monitor.VERSES_WITHOUT_NUMBERING}
+                verses={spleater(ishtabach.verses)} />
+
+
+            <Print
+                type={Monitor.VERSES_WITHOUT_NUMBERING}
+                verses={spleater(annaBeCoach.verses)} />
+
+            <Print
+                type={Monitor.CHAPTERS_WITHOUT_NUMBERING}
+                verses={elMistater.verses} />
+
+            <Print
+                type={Monitor.CHAPTERS_WITHOUT_NUMBERING}
+                verses={maaozZtur.verses} />
+
         </Container>
     );
 }
