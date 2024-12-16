@@ -1,6 +1,6 @@
 import React from 'react';
 import Verse from './verse/verse';
-import { Container } from './chapter.style';
+import { Container, NumberContainer } from './chapter.style';
 import { Pointer } from './verse/verse.style';
 
 interface Chapter {
@@ -12,10 +12,20 @@ export default function Chapter({ maxTimes = null, children }: Chapter) {
     const [times, setTimes] = React.useState(0);
 
     return (
-        <Container onClick={() => maxTimes && setTimes((times + 1) % (maxTimes + 1))}>
-            {maxTimes && <Pointer>{times}</Pointer>}
-            {children}
+        <>
+            {maxTimes &&
+                <NumberContainer>
+                    <Verse
+                        decoration={false}
+                        pointer={`${times}`}
+                        text={''} />
+                </NumberContainer>}
+            <Container onClick={() => maxTimes && setTimes((times + 1) % (maxTimes + 1))}>
 
-        </Container>
+
+                {children}
+
+            </Container>
+        </>
     );
 }

@@ -5,3 +5,7 @@ direction: rtl;
 text-justify: space-evenly;
 width: 100wv;
 `;
+
+export const NumberContainer = styled.div`
+text-align: center;
+`;
