@@ -12,14 +12,12 @@ export default function TopBar({ currentChapter, jumpToChapter }: { currentChapt
     }, [window.innerWidth])
 
     const Header = useCallback(() => {
+        const headline = "סדר הדלקת נרות";
         return (
             <HeadlineContainer>
-                <Headline>
-                    סדר הדלקת נרות
-                </Headline>
-                <Headline>
-                    {currentChapter}
-                </Headline>
+                <Headline>{headline}</Headline>
+                <br />
+                <Headline>{currentChapter}</Headline>
             </HeadlineContainer>
         );
 

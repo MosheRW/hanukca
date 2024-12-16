@@ -16,7 +16,7 @@ top: 0;
 display: flex;
 direction: ltr;
 flex-direction: row;
-max-height: 10vh;
+height: 10vh;
 width: 100%;
 justify-content: space-between;
 overflow: hidden;
@@ -31,10 +31,12 @@ export const MenuButtonStyled = styled.button`
 width: ${sidesWidth()}px;
 `;
 
-export const HeadlineContainer = styled.div`
+export const HeadlineContainer = styled.h3`
 text-align: center;
+justify-items: center;
+flex-direction: column;
 `;
 
-export const Headline = styled.p`
-font-size: 1.2em;
+export const Headline = styled.span`
+font-size: auto;
 `;
