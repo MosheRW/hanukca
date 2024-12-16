@@ -47,22 +47,33 @@ PARAMS = "?return_format=text_only";
 
 book = input("enter the book name: ");
 chapter = input("enter the chapter number: ");
-with_numering = (input("with numbering? (y/n): ") == 'y');
+withNumbering = (input("with numbering? (y/n): ") == 'y');
+isRange = (input("is range? (y/n): ") == 'y');
 
-resp = requests.get(BASE_URL + book + ' ' + chapter + PARAMS);
+if isRange:
+    start = int(input("enter start number: "));
+    end = int(input("enter end number: "));
 
-j = resp.json();
 
-versions = j["versions"];
 
-for version in versions:
-    if version["isPrimary"] == True:
-        first = version;
-        break;
-    
+def regularRequest(verse: str = '') -> str:
+   
+  resp = requests.get(BASE_URL + book + ' ' + chapter + ' ' + verse +  PARAMS);
 
-text = first["text"];
-print(text);
+  j = resp.json();
+
+  versions = j["versions"];
+
+  for version in versions:
+      if version["isPrimary"] == True:
+          first = version;
+          break;
+      
+
+  text = first["text"];
+  print(text);
+
+  return text;
 
 def parseIntoHebrew(number) -> str:  
   hebrewCharacters = [
@@ -96,8 +107,7 @@ def parseIntoHebrew(number) -> str:
   else:
     return insideLoop(number);
 
-
-def parseIntoDict(verses : list) -> json:
+def parseIntoDict(text : list) -> json:
   out = {};
   
   for i,vers in enumerate(text):
@@ -107,11 +117,19 @@ def parseIntoDict(verses : list) -> json:
   return json.dumps(out, indent=4);
 
    
+if isRange:
+    text = [];
+    for i in range(start, end):
+        text.append(regularRequest(str(i)));
+else:
+    text = regularRequest();
+
+
 out = {};
 out["name"] =  book + ' ' + chapter;
-out["with_numering"] = with_numering;
+out["with_numering"] = withNumbering;
  
-out["verses"] =  parseIntoDict(text) if with_numering == True else text;
+out["verses"] =  parseIntoDict(text) if withNumbering == True else text;
 
 print(out);
 
@@ -120,6 +138,7 @@ js = json.dumps(out, indent=4);
 # print to user
 
 # save the json
+
 open((__file__.split('.')[0]).replace('downloader', '\\src\\assets\\' +  ' ' + book + ' ' + chapter + '.json'), 'w').write(js);
 
 
