@@ -3,7 +3,7 @@ import { BufferBiPartition, Container, Pointer, SubContainer, Text } from "./ver
 interface Verse {
     text: string | string[];
 
-    pointer?: string;
+    pointer?: string | null;
     decoration?: string | boolean;
     highlight?: boolean;
     biPartition?: boolean;
