@@ -45,15 +45,19 @@ export function parseChapterIntoText(chapter: Chapters): string {
 
 
 function App() {
-
   document.title = "סדר הדלקת נרות";
+
+  const [chapter, setChapter] = React.useState(Chapters.LeshemIchud);
 
 
   return (
     <>
       <Container>
-        <TopBar currentChapter="chapter1" jumpToChapter={() => { }} />
-        <Content />
+        <TopBar currentChapter={parseChapterIntoText(chapter)} jumpToChapter={() => { }} />
+        <Content getCurrentChapter={setChapter}
+          scrollToChapter={function (chapter: number): void {
+            throw new Error('Function not implemented.');
+          }} />
       </Container>
     </>
   );
