@@ -28,6 +28,7 @@ ${(props) => props.highlighted ? `font-weight: bold;` : ``}; */
 export const Pointer = styled.span`
 color: ${ACCENT_COLOR};
 padding-left: 1vw;
+padding-right: 1vw;
 `;
 
 

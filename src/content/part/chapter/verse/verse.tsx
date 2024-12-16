@@ -7,6 +7,7 @@ interface Verse {
     decoration?: string | boolean;
     highlight?: boolean;
     biPartition?: boolean;
+    firstWordPointer?: boolean;
 }
 
 export default function Verse({ text, decoration = true, ...props }: Verse) {
@@ -17,22 +18,41 @@ export default function Verse({ text, decoration = true, ...props }: Verse) {
         return text.join("  -  ");
     }
 
+    function getTheFirstWord(text: string | string[]) : string {
+        if (Array.isArray(text)) {
+            return getTheFirstWord(text[0]);
+        }
+
+        return text.split(" ")[0];
+    }
+
+    function getWithoutTheFirstWord(text: string | string[]) : string {
+        if (Array.isArray(text)) {
+            return getTheFirstWord(text[0]);
+        }
+
+        return text.replace(getTheFirstWord(text), "");   
+
+    }
+
     return (
         <Container biPartition={props.biPartition}>
             {props.pointer && <Pointer>{props.pointer}</Pointer>}
+
+            {decoration && <Text highlighted>{typeof decoration === "string" && decoration || "\""}</Text> || ``}
+            {props.firstWordPointer && <Pointer>{getTheFirstWord(text)}</Pointer>}
             <SubContainer>
 
-                {decoration && <Text highlighted>{typeof decoration === "string" && decoration || "\""}</Text> || ``}
                 {props.biPartition &&
                     <>
-                        <Text highlighted>{text[0]} </Text>
+                        <Text highlighted>{props.firstWordPointer && getWithoutTheFirstWord(text[0]) || text[0]} </Text>
 
                         <BufferBiPartition highlighted> - </BufferBiPartition>
 
                         <Text highlighted> {text[1]}</Text>
                     </>
                     ||
-                    <Text highlighted>{text}</Text>}
+                    <Text highlighted>{props.firstWordPointer && getWithoutTheFirstWord(text) || text}</Text>}
 
                 {decoration && <Text highlighted>{typeof decoration === "string" && decoration || "\""}</Text> || ``}
             </SubContainer>
