@@ -10,23 +10,33 @@ interface Verse {
 }
 
 export default function Verse({ text, decoration = true, ...props }: Verse) {
+    function parseIntoText(text: string | string[]) {
+        if (typeof text === "string") {
+            return `"  ${text}  "`;
+        }
+        return text.join("  -  ");
+    }
+
     return (
-        <Container>
+        <Container biPartition={props.biPartition}>
             {props.pointer && <Pointer>{props.pointer}</Pointer>}
-            {decoration && <Text highlighted>{typeof decoration === "string" && decoration || "\""}</Text> || ``}
-            {props.biPartition &&
-                <SubContainer>
+            <SubContainer>
 
-                    <Text highlighted>{text[0]} </Text>
+                {decoration && <Text highlighted>{typeof decoration === "string" && decoration || "\""}</Text> || ``}
+                {props.biPartition &&
+                    <>
+                        <Text highlighted>{text[0]} </Text>
 
-                    <BufferBiPartition highlighted> - </BufferBiPartition>
+                        <BufferBiPartition highlighted> - </BufferBiPartition>
 
-                    <Text highlighted> {text[1]}</Text>
-                </SubContainer>
-                ||
-                <Text highlighted>{text}</Text>}
+                        <Text highlighted> {text[1]}</Text>
+                    </>
+                    ||
+                    <Text highlighted>{text}</Text>}
 
-            {decoration && <Text highlighted>{typeof decoration === "string" && decoration || "\""}</Text> || ``}
+                {decoration && <Text highlighted>{typeof decoration === "string" && decoration || "\""}</Text> || ``}
+            </SubContainer>
+
         </Container>
     );
 }

@@ -47,7 +47,7 @@ PARAMS = "?return_format=text_only";
 
 book = input("enter the book name: ");
 chapter = input("enter the chapter number: ");
-with_numering = input("with numbering? (y/n): ");
+with_numering = (input("with numbering? (y/n): ") == 'y');
 
 resp = requests.get(BASE_URL + book + ' ' + chapter + PARAMS);
 
@@ -64,28 +64,63 @@ for version in versions:
 text = first["text"];
 print(text);
 
+def parseIntoHebrew(number) -> str:  
+  hebrewCharacters = [
+  'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט', 'י',
+  'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ', 'ק', 'ר',
+  'ש', 'ת'
+  ];
+  def insideLoop(number):
+    if number < 0:
+       return '';
+    
+    if number < 10:
+      return hebrewCharacters[number];
+    elif number < 100:
+      return hebrewCharacters[((number // 10) % 10) + 8] + insideLoop(number - ((number // 10) * 10));
+    elif number >= 400:
+      return hebrewCharacters[-1] + insideLoop(number - 400);
+    elif number >= 300:
+       return hebrewCharacters[-2] + insideLoop(number - 300);
+    elif number >= 200:
+       return hebrewCharacters[-3] + insideLoop(number - 200);
+    elif number >= 100:
+       return hebrewCharacters[-4] + insideLoop(number - 100);
+    else:
+       '';
+
+  if number == 15:
+    return 'טו';
+  elif number == 16:
+      return 'טז';
+  else:
+    return insideLoop(number);
+
+
+def parseIntoDict(verses : list) -> json:
+  out = {};
+  
+  for i,vers in enumerate(text):
+    print(i,vers);
+    out[parseIntoHebrew(i)]  = vers;
+
+  return json.dumps(out, indent=4);
+
+   
 out = {};
-
-if with_numering == "y":
-  out["name"] = book;
-  out["numbering"] = True;
-  out["verses"] = {};
-  for i,vers in enumerate(text):    
-    out["verses"][kosher(i)] = vers;
-
-else:
-  out["name"] = book;
-  out["numbering"] = False;
-  out["verses"] = text;
+out["name"] =  book + ' ' + chapter;
+out["with_numering"] = with_numering;
+ 
+out["verses"] =  parseIntoDict(text) if with_numering == True else text;
 
 print(out);
 
-# convert into json with verses numering
-jjson = json.dumps(out);
 
-# Save the JSON object to the file
-with open(book + ' ' + chapter + '.json', 'w') as file:
-    json.dump(jjson, file, indent=4) 
+js = json.dumps(out, indent=4);
+# print to user
 
 # save the json
+open((__file__.split('.')[0]).replace('downloader', '\\src\\assets\\' +  ' ' + book + ' ' + chapter + '.json'), 'w').write(js);
+
+
 
