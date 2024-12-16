@@ -18,7 +18,7 @@ export default function Verse({ text, decoration = true, ...props }: Verse) {
         return text.join("  -  ");
     }
 
-    function getTheFirstWord(text: string | string[]) : string {
+    function getTheFirstWord(text: string | string[]): string {
         if (Array.isArray(text)) {
             return getTheFirstWord(text[0]);
         }
@@ -26,22 +26,21 @@ export default function Verse({ text, decoration = true, ...props }: Verse) {
         return text.split(" ")[0];
     }
 
-    function getWithoutTheFirstWord(text: string | string[]) : string {
+    function getWithoutTheFirstWord(text: string | string[]): string {
         if (Array.isArray(text)) {
             return getTheFirstWord(text[0]);
         }
 
-        return text.replace(getTheFirstWord(text), "");   
+        return text.replace(getTheFirstWord(text), "");
 
     }
 
     return (
         <Container biPartition={props.biPartition}>
-            {props.pointer && <Pointer>{props.pointer}</Pointer>}
-
+            {props.pointer && <Pointer>{props.pointer + ' '}</Pointer>}
             {decoration && <Text highlighted>{typeof decoration === "string" && decoration || "\""}</Text> || ``}
             {props.firstWordPointer && <Pointer>{getTheFirstWord(text)}</Pointer>}
-            <SubContainer>
+            {/* <SubContainer> */}
 
                 {props.biPartition &&
                     <>
@@ -55,7 +54,8 @@ export default function Verse({ text, decoration = true, ...props }: Verse) {
                     <Text highlighted>{props.firstWordPointer && getWithoutTheFirstWord(text) || text}</Text>}
 
                 {decoration && <Text highlighted>{typeof decoration === "string" && decoration || "\""}</Text> || ``}
-            </SubContainer>
+                <br />
+            {/* </SubContainer> */}
 
         </Container>
     );
