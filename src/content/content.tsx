@@ -9,6 +9,11 @@ import yoshevBester from "../assets/ Tehilim 91.json";
 import hallelGadol from "../assets/ Tehilim 136 .json";
 import ishtabach from "../assets/ Siddur Sefard, Shabbat Morning Services, Pesukei D'Zimrah 90.json";
 import annaBeCoach from "../assets/ Siddur Sefard, Weekday Shacharit, Korbanot 23 .json";
+import elMistater from "../assets/Shabbat Siddur Sefard Linear, Songs for Seudah Shelishis .json";
+import maaozZtur from "../assets/siddur Sefard, Chanukah, Menorah Lighting  13-18.json";
+import leshemIchud from "../assets/Siddur Sefard, Chanukah, Menorah Lighting 5.json";
+import brachot1 from "../assets/Siddur Sefard, Chanukah, Menorah Lighting 1.json";
+import brachot2 from "../assets/Siddur Sefard, Chanukah, Menorah Lighting 2.json";
 
 function getTheNithSpaceFromEnd(text: string, n: number): number {
 
@@ -84,8 +89,6 @@ export default function Content() {
     function HallelGadol() {
         const out = hallelGadol.verses.map((verse: string) => [verse.substring(0, getTheNithSpaceFromEnd(verse, 3)), verse.substring(getTheNithSpaceFromEnd(verse, 3))]);
 
-
-
         return (<>
             <Part>
                 <Chapter >
@@ -103,16 +106,16 @@ export default function Content() {
     }
 
     function Ishtabach() {
-        console.log(ishtabach, ishtabach.verses);
         const out = ishtabach.verses.split(":");
         return (<>
             <Part>
                 <Chapter>
                     <>
-                        {out.map((verse, index) =>
+                        {out.map((verse, index, arr) =>
                             <Verse
-                                pointer="  "
-                                text={(verse + ":").trim()}
+                                firstWordPointer
+                                decoration={false}
+                                text={(verse + (arr.length - 1 == index ? "" : ":")).trim()}
                                 key={'Ishtabach' + index} />)}
                     </>
                 </Chapter>
@@ -121,29 +124,139 @@ export default function Content() {
     }
 
     function AnnaBeCoach() {
-        console.log(annaBeCoach, annaBeCoach.verses);
         const out = annaBeCoach.verses.split(":");
         return (<>
             <Part>
                 <Chapter>
                     <>
-                        {out.map((verse, index) =>
+                        {out.map((verse, index, arr) =>
                             <Verse
-                                pointer="  "
-                                text={(verse + ":").trim()}
-                                key={'Ishtabach' + index} />)}
+                                firstWordPointer
+                                decoration={false}
+                                text={(verse + (arr.length - 1 == index ? "" : ":")).trim()}
+                                key={'AnnaBeCoach' + index} />)}
                     </>
                 </Chapter>
             </Part>
         </>)
     }
+
+    function ElMistater() {
+        return (
+            <Part>
+                <>
+                    {elMistater.verses.map((verse: string, index: number) => {
+                        return < Chapter key={'ElMistater ' + index}>
+                            <Verse
+                                text={verse}
+                                firstWordPointer />
+                        </Chapter>
+                    })}
+
+                </>
+            </Part >
+        )
+    }
+
+    function MaaozZtur() {
+        return (
+            <Part>
+                <>
+                    {maaozZtur.verses.map((verse: string, index: number) => {
+                        return < Chapter key={'MaaozZtur ' + index}>
+                            <Verse
+                                text={verse}
+                                firstWordPointer />
+                        </Chapter>
+                    })}
+
+                </>
+            </Part >
+        )
+    }
+
+    function LeshemIchud() {
+        const out = leshemIchud.verses.split(":");
+        return (<>
+            <Part>
+                <Chapter>
+                    <>
+                        {out.map((verse, index, arr) =>
+                            <Verse
+                                firstWordPointer
+                                decoration={false}
+                                text={(verse + (arr.length - 1 == index ? "" : ":")).trim()}
+                                key={'LeshemIchud' + index} />
+                        )
+                        }
+                    </>
+                </Chapter>
+            </Part>
+        </>)
+    }
+
+    function Brachot1() {
+        const out = brachot1.verses;
+        return (<>
+            <Part>
+                <>
+                    {out.map((verse, index) =>
+                        <Chapter>
+
+                            <Verse
+
+                                firstWordPointer={index !== 0}
+                                decoration={false}
+                                text={(verse + "").trim()}
+                                key={'LeshemIchud' + index} />
+
+                        </Chapter>
+                    )
+                    }
+                </>
+            </Part>
+        </>)
+    }
+
+
+    function Brachot2() {
+        const out = brachot2.verses;
+        return (<>
+            <Part>
+                <>
+                    {out.map((verse, index) =>
+                        <Chapter>
+
+                            <Verse
+
+                                firstWordPointer={index !== 0}
+                                decoration={false}
+                                text={(verse + "").trim()}
+                                key={'LeshemIchud' + index} />
+
+                        </Chapter>
+                    )
+                    }
+                </>
+            </Part>
+        </>)
+    }
     return (
         <Container>
-            <MizmorShir />
+            <Brachot1 />
+            <Brachot2 />
+
+            <LeshemIchud />
             <VayehiNoaamYoshevBester />
+
+            <MizmorShir />
             <HallelGadol />
+
             <Ishtabach />
             <AnnaBeCoach />
+
+            <ElMistater />
+            <MaaozZtur />
         </Container>
     );
 }
