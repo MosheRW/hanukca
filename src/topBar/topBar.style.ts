@@ -11,7 +11,8 @@ export const sidesWidth = () => {
 
 
 export const TopBarContainer = styled.div`
-position: fixed;
+position: sticky;
+top: 0;
 display: flex;
 direction: ltr;
 flex-direction: row;
