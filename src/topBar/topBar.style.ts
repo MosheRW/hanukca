@@ -16,7 +16,7 @@ top: 0;
 display: flex;
 direction: ltr;
 flex-direction: row;
-height: 10vh;
+height: ${window.innerHeight > window.innerWidth ? `10vh` : `14vh`};
 width: 100%;
 justify-content: space-between;
 overflow: hidden;
