@@ -25,7 +25,7 @@ export function parseChapterIntoText(chapter: Chapters): string {
     case Chapters.MizmorShir:
       return "חנוכת הבית";
     case Chapters.VayehiNoaam:
-      return "ויהית נועם";
+      return "ויהי נועם";
     case Chapters.YoshevBester:
       return "יושב בסתר";
     case Chapters.HallelGadol:
