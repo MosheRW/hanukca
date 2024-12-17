@@ -1,4 +1,5 @@
-import { BufferBiPartition, Container, Pointer, SubContainer, Text } from "./verse.style";
+import { ReactElement } from "react";
+import { BufferBiPartition, Container, Pointer, Text } from "./verse.style";
 
 interface Verse {
     text: string | string[];
@@ -11,16 +12,17 @@ interface Verse {
 }
 
 export default function Verse({ text, decoration = true, ...props }: Verse) {
-    function parseIntoText(text: string | string[]) {
-        if (typeof text === "string") {
-            return `"  ${text}  "`;
-        }
-        return text.join("  -  ");
+    function ParseStringIntoTextArray({ text }: { text: string }): React.ReactElement<typeof Text | typeof Text[]> {
+
+        const textArray = text.split(" ");
+
+        return <>{textArray.map((word, index) => <Text highlighted={props.highlight} key={'Text' + index}>{`${word}${"\u00A0"}`}</Text>)}</>;
+
     }
 
     function getTheFirstWord(text: string | string[]): string {
         if (Array.isArray(text)) {
-            return getTheFirstWord(text[0]);
+            return getTheFirstWord(text[0]).trim() + "\u00A0";
         }
 
         return text.split(" ")[0];
@@ -36,27 +38,46 @@ export default function Verse({ text, decoration = true, ...props }: Verse) {
     }
 
     return (
-        <Container biPartition={props.biPartition}>
-            {props.pointer && <Pointer>{props.pointer + ' '}</Pointer>}
-            {decoration && <Text highlighted>{typeof decoration === "string" && decoration || "\""}</Text> || ``}
-            {props.firstWordPointer && <Pointer>{getTheFirstWord(text)}</Pointer>}
-            {/* <SubContainer> */}
+        <Container
+            long={Array.isArray(text) || text.length > 300}
+            biPartition={props.biPartition}>
 
-                {props.biPartition &&
-                    <>
-                        <Text highlighted>{props.firstWordPointer && getWithoutTheFirstWord(text[0]) || text[0]} </Text>
 
-                        <BufferBiPartition highlighted> - </BufferBiPartition>
+            {props.pointer &&
+                <Pointer>
+                    {"\u00A0" + props.pointer + "\u00A0"}
+                </Pointer>}
 
-                        <Text highlighted> {text[1]}</Text>
-                    </>
-                    ||
-                    <Text highlighted>{props.firstWordPointer && getWithoutTheFirstWord(text) || text}</Text>}
+            {decoration &&
+                <Text highlighted={props.highlight}>
+                    {typeof decoration === "string" && decoration || "\""}
+                </Text>}
 
-                {decoration && <Text highlighted>{typeof decoration === "string" && decoration || "\""}</Text> || ``}
-                <br />
-            {/* </SubContainer> */}
+            {props.firstWordPointer &&
+                <Pointer>
+                    {getTheFirstWord(text)}
+                </Pointer>}
 
+            {props.biPartition ?
+                <>
+                    <Text highlighted={props.highlight}>
+                        {props.firstWordPointer && getWithoutTheFirstWord(text[0]) || text[0]}
+                    </Text>
+                    <BufferBiPartition highlighted={props.highlight}> - </BufferBiPartition>
+                    <Text highlighted={props.highlight}>
+                        {text[1]}
+                    </Text>
+                </>
+                :
+                <ParseStringIntoTextArray
+                    text={props.firstWordPointer && !Array.isArray(text) ? getWithoutTheFirstWord(text) : Array.isArray(text) ? text[0] : text} />
+            }
+
+            {decoration &&
+
+                <Text highlighted={props.highlight}>
+                    {typeof decoration === "string" && decoration || "\""}
+                </Text>}
         </Container>
     );
 }
