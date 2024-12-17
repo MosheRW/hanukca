@@ -81,28 +81,28 @@ def parseIntoHebrew(number) -> str:
   'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ', 'ק', 'ר',
   'ש', 'ת'
   ];
-  def insideLoop(number):
+  def insideLoop(number, first = True):
     if number < 0:
        return '';
     
     if number < 10:
       return hebrewCharacters[number];
     elif number < 100:
-      return hebrewCharacters[((number // 10) % 10) + 8] + insideLoop(number - ((number // 10) * 10));
+      return hebrewCharacters[((number // 10) % 10) + 8] + insideLoop(number - ((number // 10) * 10), False);
     elif number >= 400:
-      return hebrewCharacters[-1] + insideLoop(number - 400);
+      return hebrewCharacters[-1] + insideLoop(number - 400, False);
     elif number >= 300:
-       return hebrewCharacters[-2] + insideLoop(number - 300);
+       return hebrewCharacters[-2] + insideLoop(number - 300, False);
     elif number >= 200:
-       return hebrewCharacters[-3] + insideLoop(number - 200);
+       return hebrewCharacters[-3] + insideLoop(number - 200, False);
     elif number >= 100:
-       return hebrewCharacters[-4] + insideLoop(number - 100);
+       return hebrewCharacters[-4] + insideLoop(number - 100, False);
     else:
        '';
 
-  if number == 15:
+  if number == 14:
     return 'טו';
-  elif number == 16:
+  elif number == 15:
       return 'טז';
   else:
     return insideLoop(number);
