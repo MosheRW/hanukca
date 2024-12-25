@@ -35,6 +35,7 @@ export const HeadlineContainer = styled.h3`
 text-align: center;
 justify-items: center;
 flex-direction: column;
+width: 100%;
 `;
 
 export const Headline = styled.span`

@@ -34,9 +34,9 @@ export default function TopBar({ currentChapter, jumpToChapter }: { currentChapt
     return (
         <>
             <TopBarContainer>
-                <Menora />
+                {/* <Menora /> */}
                 <Header />
-                <MenuButton />
+                {/* <MenuButton /> */}
             </TopBarContainer>
         </>)
 }
