@@ -15,7 +15,11 @@ justify-content: center;
 
 export const NumberContainer = styled.div`
 text-align: center;
-background-color: ${SUBTLE_ELEMENTS_COLOR};
+/* background-color: ${SUBTLE_ELEMENTS_COLOR}; */
+/* border-radius: 50%; */
+border-color: ${SUBTLE_ELEMENTS_COLOR};
+border: 2px solid ${SUBTLE_ELEMENTS_COLOR}; 
+border-width: 5px;
 width: fit-content;
 border-radius: 20px;
 font-weight: bolder;
