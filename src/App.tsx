@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import logo from './logo.svg';
 import TopBar from './topBar/topBar';
 import Content from './content/content';
@@ -6,6 +6,8 @@ import { Container } from './App.style';
 import ReactDOM from 'react-dom';
 import Timerp from './timer/timer';
 import useScrollDirectionDetector, { ScrollDirection } from './useSrollnes';
+import { ThemeProvider } from 'styled-components';
+import { darkTheme, lightTheme } from './theme/themes.style';
 
 export enum Chapters {
   LeshemIchud,
@@ -52,8 +54,8 @@ export function parseChapterIntoText(chapter: Chapters): string {
 function App() {
   document.title = 'סדר הדלקת נרות';
 
-  const [chapter, setChapter] = React.useState(Chapters.LeshemIchud);
-
+  const [chapter, setChapter] = useState(Chapters.LeshemIchud);
+  const [darkMode, setDarkMode] = useState(false);
   const { scrollDirection } = useScrollDirectionDetector();
 
   function set(insertedChapter: Chapters) {
@@ -66,7 +68,7 @@ function App() {
   }
 
   return (
-    <>
+    <ThemeProvider theme={!darkMode ? darkTheme : lightTheme}>
       <Container>
         <TopBar currentChapter={parseChapterIntoText(chapter)} jumpToChapter={() => {}} />
         <Content
@@ -76,7 +78,7 @@ function App() {
           }} />
       </Container>
       {ReactDOM.createPortal(<Timerp />, document.body)}
-    </>
+    </ThemeProvider>
   );
 }
 

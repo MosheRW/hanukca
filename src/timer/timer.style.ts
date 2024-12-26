@@ -1,8 +1,7 @@
 import styled from 'styled-components';
-import { ACCENT_COLOR, TEXT_HIGHLIGHTS_COLOR } from '../App.style';
 
 export const Container = styled.div`
-  background-color: ${TEXT_HIGHLIGHTS_COLOR};
+  background-color: ${({theme})=>theme.TEXT_HIGHLIGHTS_COLOR};
   
   position: fixed;
   bottom: 5vh;
@@ -10,7 +9,7 @@ export const Container = styled.div`
   width: 6ch;
   text-align: center;
   align-content: center;
-  border:  solid ${ACCENT_COLOR};
+  border:  solid ${({theme})=>theme.ACCENT_COLOR};
   
   border-radius: 0 50%  50% 0;
   
@@ -18,6 +17,6 @@ export const Container = styled.div`
   font-size: larger;
   
   :hover {
-    background-color: ${ACCENT_COLOR};
+    background-color: ${({theme})=>theme.ACCENT_COLOR};
   }
 `;

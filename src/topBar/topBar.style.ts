@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { PRIMARY_COLOR, SUBTLE_ELEMENTS_COLOR, TEXT_COLOR, TEXT_HIGHLIGHTS_COLOR } from "../App.style";
 
 export const sidesWidth = () => {
     if (window.innerWidth < 500) {
@@ -20,7 +19,7 @@ height: ${window.innerHeight > window.innerWidth ? `10vh` : `14vh`};
 width: 100%;
 justify-content: space-between;
 overflow: hidden;
-background: radial-gradient(circle,${PRIMARY_COLOR}, ${SUBTLE_ELEMENTS_COLOR});
+background: radial-gradient(circle,${({theme})=> theme.PRIMARY_COLOR}, ${({theme})=> theme.SUBTLE_ELEMENTS_COLOR});
 border-radius: 3vw;
 `;
 

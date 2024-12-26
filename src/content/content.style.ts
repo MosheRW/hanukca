@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import * as styles from "../App.style";
 
 export const Container = styled.div`
 
@@ -13,7 +12,7 @@ padding-right: 4vw ;
 height: fit-content;
 max-width: 567px;
 
-background-color: ${styles.BACKROUND_COLOR};
+background-color: ${({theme})=> theme.BACKROUND_COLOR};
 
 z-index: 10;
 `; 
