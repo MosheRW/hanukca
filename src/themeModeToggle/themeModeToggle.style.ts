@@ -7,14 +7,14 @@ export const Container = styled.div`
   bottom: 5vh;
   right: 0;
   padding: 1vh;
-  width: 6ch;
+  width: 2ch;
   text-align: center;
   align-content: center;
   border:  solid ${({theme})=>theme.ACCENT_COLOR};
   
-  border-radius: 0 50%  50% 0;
+  border-radius:  50%  0 0 50% ;
   
-  border-width: 0.3vh 0.25vh 0 0;
+  border-width: 0 0 0.3vh 0.25vh ;
   font-size: larger;
   
   :hover {

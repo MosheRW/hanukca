@@ -6,7 +6,7 @@ export default function useTheme() {
   function ThemeToggle(){
   return (
       <Container onClick={() => setIsDarkMode(!isDarkMode)}>
-      theme
+      {isDarkMode ? '🌞' : '🌜'}
       </Container>  );
   }
   
