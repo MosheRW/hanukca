@@ -8,7 +8,7 @@ import Timerp from './timer/timer';
 import useScrollDirectionDetector, { ScrollDirection } from './useSrollnes';
 import { ThemeProvider } from 'styled-components';
 import { darkTheme, lightTheme } from './theme/themes.style';
-import {useTheme} from "./themeModeToggle/themeModeToggle";
+import useTheme from "./themeModeToggle/themeModeToggle";
 
 export enum Chapters {
   LeshemIchud,
