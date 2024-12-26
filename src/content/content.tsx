@@ -16,6 +16,8 @@ import brachot1 from '../assets/Siddur Sefard, Chanukah, Menorah Lighting 1.json
 import brachot2 from '../assets/Siddur Sefard, Chanukah, Menorah Lighting 2.json';
 import { Chapters } from '../App';
 import useVisibility from '../useVisibility';
+import { whichDayOofHanukka } from '../timer/timer';
+import HanerotHalalu from "../assets/Siddur Ashkenaz, Festivals, Chanukah, Service for Lighting Chanukah Candles, Hanerot Hallalu 1 .json"
 
 function getTheNithSpaceFromEnd(text: string, n: number): number {
   for (let i = text.length; i >= 0; i--) {
@@ -175,12 +177,23 @@ export default function Content({
         }}
       />
 
+      {whichDayOofHanukka(new Date()) == '1' ||
+        (whichDayOofHanukka(new Date()) == 0 && (
+          <Print
+            type={Monitor.CHAPTERS_WITHOUT_NUMBERING}
+            verses={brachot2.verses}
+            firstIsDescription
+            getCurrentChapter={() => {
+              getCurrentChapter(Chapters.Brachot);
+            }}
+          />
+        ))}
+
       <Print
-        type={Monitor.CHAPTERS_WITHOUT_NUMBERING}
-        verses={brachot2.verses}
-        firstIsDescription
+        type={Monitor.VERSES_WITHOUT_NUMBERING}
+        verses={spleater(HanerotHalalu.verses)}
         getCurrentChapter={() => {
-          getCurrentChapter(Chapters.Brachot);
+          getCurrentChapter(Chapters.VayehiNoaam);
         }}
       />
 
