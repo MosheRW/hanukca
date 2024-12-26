@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import {Container} from "./themeModeToggle.themeModeToggle.style";
+import {Container} from "./themeModeToggle.style";
 
 export default function useTheme() {
   const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
