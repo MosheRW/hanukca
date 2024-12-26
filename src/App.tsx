@@ -8,6 +8,7 @@ import Timerp from './timer/timer';
 import useScrollDirectionDetector, { ScrollDirection } from './useSrollnes';
 import { ThemeProvider } from 'styled-components';
 import { darkTheme, lightTheme } from './theme/themes.style';
+import {useTheme} from "./themeModeToggle/themeModeToggle.tsx";
 
 export enum Chapters {
   LeshemIchud,
@@ -55,7 +56,10 @@ function App() {
   document.title = 'סדר הדלקת נרות';
 
   const [chapter, setChapter] = useState(Chapters.LeshemIchud);
-  const [darkMode, setDarkMode] = useState(false);
+  //const [darkMode, setDarkMode] = useState(false);
+  
+  const {isDarkMode, ThemeToggle} = useTheme();
+  
   const { scrollDirection } = useScrollDirectionDetector();
 
   function set(insertedChapter: Chapters) {
@@ -68,7 +72,7 @@ function App() {
   }
 
   return (
-    <ThemeProvider theme={!darkMode ? darkTheme : lightTheme}>
+    <ThemeProvider theme={isDarkMode ? darkTheme : lightTheme}>
       <Container>
         <TopBar currentChapter={parseChapterIntoText(chapter)} jumpToChapter={() => {}} />
         <Content
@@ -78,6 +82,8 @@ function App() {
           }} />
       </Container>
       {ReactDOM.createPortal(<Timerp />, document.body)}
+      {ReactDOM.createPortal(<ThemeToggle />, document.body)}
+      
     </ThemeProvider>
   );
 }
