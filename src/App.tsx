@@ -22,46 +22,57 @@ export enum Chapters {
 export function parseChapterIntoText(chapter: Chapters): string {
   switch (chapter) {
     case Chapters.LeshemIchud:
-      return "לשם יחוד";
+      return 'לשם יחוד';
     case Chapters.Brachot:
-      return "ברכות";
+      return 'ברכות';
     case Chapters.MizmorShir:
-      return "חנוכת הבית";
+      return 'חנוכת הבית';
     case Chapters.VayehiNoaam:
-      return "ויהי נועם";
+      return 'ויהי נועם';
     case Chapters.YoshevBester:
-      return "יושב בסתר";
+      return 'יושב בסתר';
     case Chapters.HallelGadol:
-      return "הלל הגדול";
+      return 'הלל הגדול';
     case Chapters.Ishtabach:
-      return "נשמת";
+      return 'נשמת';
     case Chapters.AnnaBeCoach:
-      return "אנא בכח";
+      return 'אנא בכח';
     case Chapters.ElMistater:
-      return "אל מסתתר";
+      return 'אל מסתתר';
     case Chapters.MaaozZtur:
-      return "מעוז צור";
+      return 'מעוז צור';
     default:
-      return "של חנוכה";
+      return 'של חנוכה';
   }
 }
 
-
 function App() {
-  document.title = "סדר הדלקת נרות";
+  document.title = 'סדר הדלקת נרות';
 
   const [chapter, setChapter] = React.useState(Chapters.LeshemIchud);
 
+  const { scrollDirection } = useScrollDirectionDetector();
+
+  function set(insertedChapter: Chapters) {
+    if (insertedChapter === chapter) {
+    } else if (insertedChapter > chapter && scrollDirection === ScrollDirection.Down) {
+      setChapter(insertedChapter);
+    } else if (insertedChapter < chapter && scrollDirection === ScrollDirection.Up) {
+      setChapter(insertedChapter);
+    }
+  }
 
   return (
     <>
       <Container>
-        <TopBar currentChapter={parseChapterIntoText(chapter)} jumpToChapter={() => { }} />
-        <Content getCurrentChapter={setChapter}
+        <TopBar currentChapter={parseChapterIntoText(chapter)} jumpToChapter={() => {}} />
+        <Content
+          getCurrentChapter={set}
           scrollToChapter={function (chapter: number): void {
             throw new Error('Function not implemented.');
           }} />
       </Container>
+      {ReactDOM.createPortal(<Timerp />, document.body)}
     </>
   );
 }

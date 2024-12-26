@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@hebcal/core": "^5.8.8",
     "@testing-library/react": "^16.1.0",
     "cra-template-typescript": "1.2.0",
     "react": "^19.0.0",
