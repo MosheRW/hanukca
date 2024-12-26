@@ -7,7 +7,7 @@ export default function Timerp()  {
   
   useEffct(() =>{
    const s = localStorage.get("time");
-   if()
+  
    setStart(Date(s));
   },[]);
   
@@ -15,7 +15,7 @@ export default function Timerp()  {
   function startTimer(){
     const start = new Date();
     localStorage.setItem("time",start):
-  }
+  };
   
   
   return (<>timer</>)
