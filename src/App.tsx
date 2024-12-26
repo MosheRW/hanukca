@@ -10,9 +10,10 @@ import useScrollDirectionDetector, { ScrollDirection } from './useSrollnes';
 export enum Chapters {
   LeshemIchud,
   Brachot,
-  MizmorShir,
+  HanerotHalalau,
   VayehiNoaam,
   YoshevBester,
+  MizmorShir,  
   HallelGadol,
   Ishtabach,
   AnnaBeCoach,
@@ -27,6 +28,8 @@ export function parseChapterIntoText(chapter: Chapters): string {
       return 'ברכות';
     case Chapters.MizmorShir:
       return 'חנוכת הבית';
+      case Chapters.HanerotHalalau:
+      return 'הנרות הללו';
     case Chapters.VayehiNoaam:
       return 'ויהי נועם';
     case Chapters.YoshevBester:

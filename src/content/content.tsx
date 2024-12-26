@@ -193,7 +193,7 @@ export default function Content({
         type={Monitor.VERSES_WITHOUT_NUMBERING}
         verses={spleater(HanerotHalalu.verses)}
         getCurrentChapter={() => {
-          getCurrentChapter(Chapters.VayehiNoaam);
+          getCurrentChapter(Chapters.HanerotHalalau);
         }}
       />
 
