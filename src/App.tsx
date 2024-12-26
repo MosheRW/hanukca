@@ -2,7 +2,10 @@ import React from 'react';
 import logo from './logo.svg';
 import TopBar from './topBar/topBar';
 import Content from './content/content';
-import { BACKROUND_COLOR, Container } from './App.style';
+import { Container } from './App.style';
+import ReactDOM from 'react-dom';
+import Timerp from './timer/timer';
+import useScrollDirectionDetector, { ScrollDirection } from './useSrollnes';
 
 export enum Chapters {
   LeshemIchud,
