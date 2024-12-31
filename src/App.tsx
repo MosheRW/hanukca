@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import logo from './logo.svg';
 import TopBar from './topBar/topBar';
 import Content from './content/content';
@@ -70,17 +70,28 @@ function App() {
       setChapter(insertedChapter);
     }
   }
-
-  return (
-    <ThemeProvider theme={isDarkMode ? darkTheme : lightTheme}>
-      <Container>
+  
+  
+  const Main = useMemo( <Container>
         <TopBar currentChapter={parseChapterIntoText(chapter)} jumpToChapter={() => {}} />
         <Content
           getCurrentChapter={set}
           scrollToChapter={function (chapter: number): void {
             throw new Error('Function not implemented.');
           }} />
-      </Container>
+      </Container>,[]);
+
+  return (
+    <ThemeProvider theme={isDarkMode ? darkTheme : lightTheme}>
+    <Main/>
+      {/*<Container>
+        <TopBar currentChapter={parseChapterIntoText(chapter)} jumpToChapter={() => {}} />
+        <Content
+          getCurrentChapter={set}
+          scrollToChapter={function (chapter: number): void {
+            throw new Error('Function not implemented.');
+          }} />
+      </Container> */}
       {ReactDOM.createPortal(<Timerp />, document.body)}
       {ReactDOM.createPortal(<ThemeToggle />, document.body)}
       
