@@ -72,7 +72,7 @@ function App() {
   }
   
   
-  const Main = useMemo(() => <Container>
+  const main = useMemo(() => <Container>
         <TopBar currentChapter={parseChapterIntoText(chapter)} jumpToChapter={() => {}} />
         <Content
           getCurrentChapter={set}
@@ -83,7 +83,7 @@ function App() {
 
   return (
     <ThemeProvider theme={isDarkMode ? darkTheme : lightTheme}>
-    <Main/>
+    {main}
       {/*<Container>
         <TopBar currentChapter={parseChapterIntoText(chapter)} jumpToChapter={() => {}} />
         <Content
