@@ -72,14 +72,14 @@ function App() {
   }
   
   
-  const Main = useMemo( <Container>
+  const Main = useMemo(<> <Container>
         <TopBar currentChapter={parseChapterIntoText(chapter)} jumpToChapter={() => {}} />
         <Content
           getCurrentChapter={set}
           scrollToChapter={function (chapter: number): void {
             throw new Error('Function not implemented.');
           }} />
-      </Container>,[]);
+      </Container> </>,[]);
 
   return (
     <ThemeProvider theme={isDarkMode ? darkTheme : lightTheme}>
