@@ -1,8 +1,7 @@
 {
   "name": "hanucka",
-  "version": "0.1.0",
-  "private": true,
-  "homePage" : "/nerot",
+  "version": "1.0.0",
+  "private": true,  
   "dependencies": {
     "@hebcal/core": "^5.8.8",
     "@testing-library/react": "^16.1.0",
