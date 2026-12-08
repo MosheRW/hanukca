@@ -4,11 +4,12 @@ import { ThemeProvider } from 'styled-components';
 import { Container } from './App.style';
 import { Chapters, parseChapterIntoText } from './content/chapters';
 import Content from './content/content';
+import { CounterProvider } from './hooks/useCounter';
+import useScrollDirectionDetector, { ScrollDirection } from './hooks/useScrollDirectionDetector';
 import { darkTheme, lightTheme } from './theme/themes.style';
 import useTheme from "./themeModeToggle/themeModeToggle";
 import { default as TimerComponent } from './timer/timer';
 import TopBar from './topBar/topBar';
-import useScrollDirectionDetector, { ScrollDirection } from './hooks/useScrollDirectionDetector';
 
 
 function App() {
@@ -38,7 +39,9 @@ function App() {
     <ThemeProvider theme={isDarkMode ? darkTheme : lightTheme}>
       <Container>
         <TopBar currentChapter={useMemo(() => parseChapterIntoText(chapter), [chapter])} jumpToChapter={() => { }} />
-        {main}
+        <CounterProvider>
+          {main}
+        </CounterProvider>
       </Container>
       {ReactDOM.createPortal(<TimerComponent />, document.body)}
       {ReactDOM.createPortal(<ThemeToggle />, document.body)}

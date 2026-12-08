@@ -1,13 +1,12 @@
-import React from 'react';
-import { Container } from './content.style';
-import Chapter from './part/chapter/chapter';
-import Verse from './part/chapter/verse/verse';
-import { mizmorShir, vayehiNoaam, yoshevBester, hallelGadol, ishtabach, annaBeCoach, elMistater, maaozZtur, leshemIchud, brachot1, brachot2 } from './chapters.index';
-import Part from './part/part';
+import HanerotHalalu from "../assets/Siddur Ashkenaz, Festivals, Chanukah, Service for Lighting Chanukah Candles, Hanerot Hallalu 1 .json";
 import { Chapters } from '../content/chapters';
 import useVisibility from '../hooks/useVisibility';
 import { whichDayOfHanuka } from '../timer/timer.helpers';
-import HanerotHalalu from "../assets/Siddur Ashkenaz, Festivals, Chanukah, Service for Lighting Chanukah Candles, Hanerot Hallalu 1 .json"
+import { annaBeCoach, brachot1, brachot2, elMistater, hallelGadol, ishtabach, leshemIchud, maaozZtur, mizmorShir, vayehiNoaam, yoshevBester } from './chapters.index';
+import { Container } from './content.style';
+import Chapter from './part/chapter/chapter';
+import Verse from './part/chapter/verse/verse';
+import Part from './part/part';
 
 function getTheNithSpaceFromEnd(text: string, n: number): number {
   for (let i = text.length; i >= 0; i--) {
@@ -51,17 +50,18 @@ enum Monitor {
   VERSES_WITHOUT_NUMBERING = 'VERSES_WITHOUT_NUMBERING',
 }
 
-interface Print<T extends Monitor> {
+interface PrintI<T extends Monitor> {
   type: T;
   verses: T extends Monitor.CHAPTERS_WITH_NUMBERING | Monitor.VERSES_WITH_NUMBERING
-    ? { text: string | string[]; key: string }[]
-    : string[] | string[][];
+  ? { text: string | string[]; key: string }[]
+  : string[] | string[][];
   firstIsDescription?: boolean;
   maxTimes?: number;
   $biPartition?: boolean;
   decoration?: boolean;
   firstWordPointer?: boolean;
   getCurrentChapter?: () => void;
+  chapter?: Chapters;
 }
 function Print({
   type,
@@ -72,7 +72,8 @@ function Print({
   decoration = false,
   firstWordPointer = true,
   getCurrentChapter,
-}: Print<Monitor>) {
+  chapter,
+}: PrintI<Monitor>) {
   const { ref, isVisible } = useVisibility(() => {
     getCurrentChapter && getCurrentChapter();
   });
@@ -91,8 +92,8 @@ function Print({
         }
         pointer={
           type == Monitor.VERSES_WITH_NUMBERING &&
-          typeof verse !== 'string' &&
-          !Array.isArray(verse)
+            typeof verse !== 'string' &&
+            !Array.isArray(verse)
             ? verse.key
             : null
         }
@@ -100,8 +101,8 @@ function Print({
           typeof verse === 'string' || (Array.isArray(verse) && typeof verse[0] === 'string')
             ? verse
             : !Array.isArray(verse)
-            ? verse.text
-            : verse
+              ? verse.text
+              : verse
         }
         $biPartition={$biPartition}
         decoration={decoration}
@@ -111,7 +112,7 @@ function Print({
   }
   return (
     <div ref={ref} key={'div' + type + new Date().getTime().toString()}>
-      <Part key={'Part' + type + new Date().getTime().toString()}>
+      <Part key={'Part' + type + new Date().getTime().toString()} >
         <>
           {type == Monitor.CHAPTERS_WITH_NUMBERING || type == Monitor.CHAPTERS_WITHOUT_NUMBERING ? (
             <>
@@ -120,6 +121,7 @@ function Print({
                   <Chapter
                     maxTimes={(maxTimes && maxTimes) || null}
                     key={'Chapter' + index + new Date().getTime().toString()}
+                    chapter={chapter}
                   >
                     <>{subPrint(verse, index, arr)}</>
                   </Chapter>
@@ -127,7 +129,7 @@ function Print({
               })}
             </>
           ) : (
-            <Chapter maxTimes={(maxTimes && maxTimes) || null} key={'Chapter'}>
+            <Chapter maxTimes={(maxTimes && maxTimes) || null} key={'Chapter'} chapter={chapter}>
               <>
                 {(type == Monitor.VERSES_WITH_NUMBERING ||
                   type == Monitor.VERSES_WITHOUT_NUMBERING) &&
@@ -153,6 +155,7 @@ export default function Content({
       <Print
         type={Monitor.VERSES_WITHOUT_NUMBERING}
         verses={spleater(leshemIchud.verses)}
+        chapter={Chapters.LeshemIchud}
         getCurrentChapter={() => {
           getCurrentChapter(Chapters.LeshemIchud);
         }}
@@ -161,6 +164,7 @@ export default function Content({
       <Print
         type={Monitor.CHAPTERS_WITHOUT_NUMBERING}
         verses={brachot1.verses}
+        chapter={Chapters.Brachot}
         firstIsDescription
         getCurrentChapter={() => {
           getCurrentChapter(Chapters.Brachot);
@@ -172,6 +176,7 @@ export default function Content({
           <Print
             type={Monitor.CHAPTERS_WITHOUT_NUMBERING}
             verses={brachot2.verses}
+            chapter={Chapters.Brachot}
             firstIsDescription
             getCurrentChapter={() => {
               getCurrentChapter(Chapters.Brachot);
@@ -182,6 +187,7 @@ export default function Content({
       <Print
         type={Monitor.VERSES_WITHOUT_NUMBERING}
         verses={spleater(HanerotHalalu.verses)}
+        chapter={Chapters.HanerotHalalau}
         getCurrentChapter={() => {
           getCurrentChapter(Chapters.HanerotHalalau);
         }}
@@ -190,6 +196,7 @@ export default function Content({
       <Print
         type={Monitor.CHAPTERS_WITH_NUMBERING}
         verses={[vayehiNoaam.verses]}
+        chapter={Chapters.VayehiNoaam}
         maxTimes={7}
         getCurrentChapter={() => {
           getCurrentChapter(Chapters.VayehiNoaam);
@@ -199,6 +206,7 @@ export default function Content({
       <Print
         type={Monitor.VERSES_WITH_NUMBERING}
         verses={parseIntoArrary(parseIntoObject(yoshevBester))}
+        chapter={Chapters.YoshevBester}
         maxTimes={7}
         getCurrentChapter={() => {
           getCurrentChapter(Chapters.YoshevBester);
@@ -208,6 +216,7 @@ export default function Content({
       <Print
         type={Monitor.VERSES_WITH_NUMBERING}
         verses={parseIntoArrary(parseIntoObject(mizmorShir))}
+        chapter={Chapters.MizmorShir}
         getCurrentChapter={() => {
           getCurrentChapter(Chapters.MizmorShir);
         }}
@@ -221,6 +230,7 @@ export default function Content({
           verse.substring(0, getTheNithSpaceFromEnd(verse, 3)),
           verse.substring(getTheNithSpaceFromEnd(verse, 3)),
         ])}
+        chapter={Chapters.HallelGadol}
         getCurrentChapter={() => {
           getCurrentChapter(Chapters.HallelGadol);
         }}
@@ -229,6 +239,7 @@ export default function Content({
       <Print
         type={Monitor.VERSES_WITHOUT_NUMBERING}
         verses={spleater(ishtabach.verses)}
+        chapter={Chapters.Ishtabach}
         getCurrentChapter={() => {
           getCurrentChapter(Chapters.Ishtabach);
         }}
@@ -237,6 +248,7 @@ export default function Content({
       <Print
         type={Monitor.VERSES_WITHOUT_NUMBERING}
         verses={spleater(annaBeCoach.verses)}
+        chapter={Chapters.AnnaBeCoach}
         getCurrentChapter={() => {
           getCurrentChapter(Chapters.AnnaBeCoach);
         }}
@@ -245,6 +257,7 @@ export default function Content({
       <Print
         type={Monitor.CHAPTERS_WITHOUT_NUMBERING}
         verses={elMistater.verses}
+        chapter={Chapters.ElMistater}
         getCurrentChapter={() => {
           getCurrentChapter(Chapters.ElMistater);
         }}
@@ -253,6 +266,7 @@ export default function Content({
       <Print
         type={Monitor.CHAPTERS_WITHOUT_NUMBERING}
         verses={maaozZtur.verses}
+        chapter={Chapters.MaaozZtur}
         getCurrentChapter={() => {
           getCurrentChapter(Chapters.MaaozZtur);
         }}
