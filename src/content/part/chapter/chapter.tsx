@@ -23,7 +23,7 @@ export default function Chapter({ maxTimes = null, children, chapter }: ChapterI
         if (times <= 0) return 'להתחיל';
         else if (maxTimes && times >= maxTimes) return 'סיים';
         return ''
-    }, [times]);
+    }, [times, maxTimes]);
     return (
         <>
             {maxTimes && chapter &&
