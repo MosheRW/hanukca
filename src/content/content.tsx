@@ -5,7 +5,7 @@ import Verse from './part/chapter/verse/verse';
 import { mizmorShir, vayehiNoaam, yoshevBester, hallelGadol, ishtabach, annaBeCoach, elMistater, maaozZtur, leshemIchud, brachot1, brachot2 } from './chapters.index';
 import Part from './part/part';
 import { Chapters } from '../content/chapters';
-import useVisibility from '../useVisibility';
+import useVisibility from '../hooks/useVisibility';
 import { whichDayOfHanuka } from '../timer/timer.helpers';
 import HanerotHalalu from "../assets/Siddur Ashkenaz, Festivals, Chanukah, Service for Lighting Chanukah Candles, Hanerot Hallalu 1 .json"
 

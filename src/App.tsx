@@ -8,7 +8,7 @@ import { darkTheme, lightTheme } from './theme/themes.style';
 import useTheme from "./themeModeToggle/themeModeToggle";
 import { default as TimerComponent } from './timer/timer';
 import TopBar from './topBar/topBar';
-import useScrollDirectionDetector, { ScrollDirection } from './useScrollDirectionDetector';
+import useScrollDirectionDetector, { ScrollDirection } from './hooks/useScrollDirectionDetector';
 
 
 function App() {
