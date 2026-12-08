@@ -10,7 +10,7 @@ direction: rtl;
 
 
 word-spacing: 0.5vmin; //problem with hallel
-
+padding-right: 1vmin; // to space the text in counter from edge 
 
 `;
 
