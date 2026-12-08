@@ -1,6 +1,9 @@
 import { useEffect, useState, useRef } from 'react';
 
-const useVisibility = (callback: () => void, threshold = 0.1) => {
+const DEFAULT_THRESHOLD = 0.2;
+const DEFAULT_ROOT_MARGIN = '-20% 0px -40% 0px'; // top right bottom left
+
+const useVisibility = (callback: () => void, threshold = DEFAULT_THRESHOLD) => {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -12,7 +15,10 @@ const useVisibility = (callback: () => void, threshold = 0.1) => {
           callback();
         }
       },
-      { threshold }
+      {
+        rootMargin: DEFAULT_ROOT_MARGIN,
+        threshold
+      }
     );
 
     if (ref.current) {
