@@ -2,7 +2,7 @@ import { Event, HDate, HebrewCalendar } from '@hebcal/core';
 
 export const SECOND = 1000;
 export const MINUTE = SECOND * 60;
-export const HALF_HOUR = MINUTE * 0.5;
+export const HALF_HOUR = MINUTE * 30;
 export const HOUR = MINUTE * 60;
 
 
