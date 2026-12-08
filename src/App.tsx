@@ -76,20 +76,21 @@ function App() {
           getCurrentChapter={set}
           scrollToChapter={function (chapter: number): void {
             throw new Error('Function not implemented.');
-          }} />,[]);
+          }} />,[set]);
 
   return (
     <ThemeProvider theme={isDarkMode ? darkTheme : lightTheme}>
     <Container>
-        <TopBar currentChapter={parseChapterIntoText(chapter)} jumpToChapter={() => {}} />
+        <TopBar currentChapter={useMemo(() => parseChapterIntoText(chapter), [chapter])} jumpToChapter={() => {}} />
     {main}
-      {/*<Container>
+      {/* <Container>
         <TopBar currentChapter={parseChapterIntoText(chapter)} jumpToChapter={() => {}} />
         <Content
           getCurrentChapter={set}
           scrollToChapter={function (chapter: number): void {
             throw new Error('Function not implemented.');
-          }} /> */}
+          }} />
+      </Container> */}
       </Container>
       {ReactDOM.createPortal(<Timerp />, document.body)}
       {ReactDOM.createPortal(<ThemeToggle />, document.body)}
