@@ -1,7 +1,6 @@
-import { ReactElement } from "react";
 import { Buffer$biPartition, Container, Pointer, Text } from "./verse.style";
 
-interface Verse {
+interface VerseI {
     text: string | string[];
 
     pointer?: string | null;
@@ -11,7 +10,7 @@ interface Verse {
     firstWordPointer?: boolean;
 }
 
-export default function Verse({ text, decoration = true, ...props }: Verse) {
+export default function Verse({ text, decoration = true, ...props }: VerseI) {
     function ParseStringIntoTextArray({ text }: { text: string }): React.ReactElement<typeof Text | typeof Text[]> {
 
         const textArray = text.split(" ");

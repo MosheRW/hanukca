@@ -31,6 +31,6 @@ export function Clickable({
     const additionalProps = { onClick: handleClick, onDoubleClick: handleDoubleClick };
 
     return (
-        <>{React.isValidElement(children) ? React.cloneElement(children, additionalProps) : children}</>
+        <div style={{ userSelect: 'none' }}>{React.isValidElement(children) ? React.cloneElement(children, additionalProps) : children}</div>
     );
 }

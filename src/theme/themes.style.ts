@@ -54,7 +54,7 @@ export const darkTheme = {
     PRIMARY_COLOR: "#1E90FF", //"#20B2AA"
     BACKROUND_COLOR: "#121212",//"#1A1A1A",
     SUBTLE_ELEMENTS_COLOR: "#00FFFF", // "#ADD8E6",
-    ACCENT_COLOR: "#3A3A3A", // "#555555",
+    ACCENT_COLOR: "#945757", // "#555555",
     TEXT_HIGHLIGHTS_COLOR: "#FFD700", //"#ffc107"
     TEXT_COLOR: "#E0E0E0",
 };

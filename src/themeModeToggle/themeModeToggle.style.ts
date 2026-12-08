@@ -16,7 +16,7 @@ export const Container = styled.div`
   
   border-width: 0 0 0.3vh 0.25vh ;
   font-size: larger;
-  
+  user-select: none;
   :hover {
     background-color: ${({ theme }) => theme.ACCENT_COLOR};
   }

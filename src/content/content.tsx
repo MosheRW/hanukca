@@ -10,10 +10,10 @@ import Part from './part/part';
 
 function getTheNithSpaceFromEnd(text: string, n: number): number {
   for (let i = text.length; i >= 0; i--) {
-    if (text[i] == ' ') {
+    if (text[i] === ' ') {
       n--;
     }
-    if (n == 0) {
+    if (n === 0) {
       return i;
     }
   }
@@ -39,7 +39,7 @@ function spleater(text: string) {
   return text
     .split(':')
     .map((verse: string, index: number, arr: string[]) =>
-      (verse + (arr.length - 1 == index ? '' : ':')).trim()
+      (verse + (arr.length - 1 === index ? '' : ':')).trim()
     );
 }
 
@@ -87,11 +87,11 @@ function Print({
       <Verse
         firstWordPointer={
           firstWordPointer &&
-          !(type == Monitor.VERSES_WITH_NUMBERING) &&
-          !(firstIsDescription && index == 0)
+          !(type === Monitor.VERSES_WITH_NUMBERING) &&
+          !(firstIsDescription && index === 0)
         }
         pointer={
-          type == Monitor.VERSES_WITH_NUMBERING &&
+          type === Monitor.VERSES_WITH_NUMBERING &&
             typeof verse !== 'string' &&
             !Array.isArray(verse)
             ? verse.key
@@ -114,7 +114,7 @@ function Print({
     <div ref={ref} key={'div' + type + new Date().getTime().toString()}>
       <Part key={'Part' + type + new Date().getTime().toString()} >
         <>
-          {type == Monitor.CHAPTERS_WITH_NUMBERING || type == Monitor.CHAPTERS_WITHOUT_NUMBERING ? (
+          {type === Monitor.CHAPTERS_WITH_NUMBERING || type === Monitor.CHAPTERS_WITHOUT_NUMBERING ? (
             <>
               {verses.map((verse, index, arr) => {
                 return (
@@ -131,8 +131,8 @@ function Print({
           ) : (
             <Chapter maxTimes={(maxTimes && maxTimes) || null} key={'Chapter'} chapter={chapter}>
               <>
-                {(type == Monitor.VERSES_WITH_NUMBERING ||
-                  type == Monitor.VERSES_WITHOUT_NUMBERING) &&
+                {(type === Monitor.VERSES_WITH_NUMBERING ||
+                  type === Monitor.VERSES_WITHOUT_NUMBERING) &&
                   verses.map(subPrint)}
               </>
             </Chapter>
